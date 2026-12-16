@@ -430,6 +430,21 @@ $matchResults = [
     "bestPlayers" => $bestPlayers,
 ];
 
+$matchInsert = $pdo->prepare(
+    "INSERT INTO matches (winner_id, loser_id, winner_score, loser_score, mvp_id, match_date)
+    VALUES (:w_id, :l_id, :w_score, :l_score, :m_id, NOW())"
+);
+
+$matchInsert->bindValue(":w_id", $teams[$winningTeam]['team_id']);
+$matchInsert->bindValue(":l_id", $teams[$losingTeam]['team_id']);
+$matchInsert->bindValue(":w_score", $teams[$winningTeam]['sets']);
+$matchInsert->bindValue(":l_score", $teams[$losingTeam]['sets']);
+$matchInsert->bindValue(":m_id", $MVPid);
+
+$matchInsert->execute();
+
+$matchResults['match_id'] = (int) $pdo->lastInsertId();
+
 
 ob_end_clean();
 

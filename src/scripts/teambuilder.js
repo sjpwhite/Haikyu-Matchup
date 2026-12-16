@@ -4,6 +4,20 @@ const libImage = liberoDiv.children[0];
 
 let liberoSpot = false;
 
+const positions = {
+    "Setter": 0,
+    "Middle Blocker": 0,
+    "Outside Hitter": 0,
+    "Opposite Hitter": 0
+};
+
+const positionLimits = {
+    "Setter": 1,
+    "Middle Blocker": 2,
+    "Outside Hitter": 2,
+    "Opposite Hitter": 1
+};
+
 function addCharacter(event) {
     const newImage = event.currentTarget.children[0].src;
     const charID = event.currentTarget.id;
@@ -17,7 +31,8 @@ function addCharacter(event) {
                 return
             }
         }
-        if (data['position'] === 'Libero') {
+        const position = data['position'];
+        if (position === 'Libero') {
             if (!liberoSpot) {
                 libImage.src = newImage;
                 liberoSpot = true;
@@ -27,11 +42,23 @@ function addCharacter(event) {
                 return;
             }
         } else {
+            if (!Object.hasOwn(positionLimits, position)) {
+                console.log("Invalid position!");
+                return
+            }
+            if (positions[position] >= positionLimits[position]) {
+                console.log(`Maximum number of ${position}s reached!`);
+                return;
+            }
             for(let i = 0; i < 6; i++) {
                 if(document.getElementById(`spot${i}`).dataset.checked === "false") {
                     document.getElementById(`spot${i}`).children[0].src = newImage;
                     document.getElementById(`spot${i}`).dataset.checked = "true";
+                    document.getElementById(`spot${i}`).dataset.position = position;
                     document.getElementById(`char${i}`).value = charID;
+
+                    positions[position]++;
+
                     return;
                 }
             }
@@ -58,6 +85,8 @@ function removeCharacter(event) {
             console.log("Spot is free!")
             return;
         } else {
+            positions[event.currentTarget.dataset.position]--;
+            event.currentTarget.dataset.position = "";
             event.currentTarget.dataset.checked = "false";
             event.currentTarget.children[0].src = '';
             document.getElementById(`char` + event.currentTarget.id[4]).value = "";

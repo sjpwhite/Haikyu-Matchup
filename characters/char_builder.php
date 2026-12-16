@@ -117,8 +117,8 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $charStmt = $pdo->prepare(
         "INSERT INTO characters
-        (name, gender, nationality, age, height, position, power, speed, receive, block, jump, serve, setting, technique, game_sense, stamina, image, author_id)
-        VALUES (:name, :gender, :nationality, :age, :height, :position, :power, :speed, :receive, :block, :jump, :serve, :setting, :technique, :game_sense, :stamina, :image, :author_id)"
+        (name, gender, nationality, age, height, position, power, speed, receive, block, jump, serve, setting, technique, game_sense, stamina, image, user_id)
+        VALUES (:name, :gender, :nationality, :age, :height, :position, :power, :speed, :receive, :block, :jump, :serve, :setting, :technique, :game_sense, :stamina, :image, :user_id)"
     );
 
     $charStmt->bindValue(':name', $charName, PDO::PARAM_STR);
@@ -133,7 +133,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $charStmt->bindValue(':image', $charImage);
-    $charStmt->bindValue(':author_id', $_SESSION['user_id'], PDO::PARAM_INT);
+    $charStmt->bindValue(':user_id', $_SESSION['user_id'], PDO::PARAM_INT);
 
     $charStmt->execute();
 

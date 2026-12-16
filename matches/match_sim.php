@@ -104,8 +104,8 @@ if(!isset($_SESSION['user_id'])) {
             </section>
             <section id="matchResults">
                 <div id="matchWinner">
-                    <h2 id="winnerName">KOGANE WINS!</h2>
-                    <h3 id="mvpName">MVP: HINATA</h3>
+                    <h2 id="winnerName">... WINS!</h2>
+                    <h3 id="mvpName">MVP: ...</h3>
                 </div>
                 <div id="matchSets">
                 </div>
@@ -121,18 +121,18 @@ if(!isset($_SESSION['user_id'])) {
                         <p>SERVICE ACES</p>
                     </div>
                     <div id="statWinners">
-                        <p>Bag</p>
-                        <p>STORYOFASOUL</p>
-                        <p>STORYOFASOUL</p>
-                        <p>STORYOFASOUL</p>
-                        <p>STORYOFASOUL</p>
+                        <p></p>
+                        <p></p>
+                        <p></p>
+                        <p></p>
+                        <p></p>
                     </div>
                     <div id="statAmounts">
-                        <p>18</p>
-                        <p>5</p>
-                        <p>25</p>
-                        <p>3</p>
-                        <p>4</p>
+                        <p></p>
+                        <p></p>
+                        <p></p>
+                        <p></p>
+                        <p></p>
                     </div>
                 </div>
             </section>

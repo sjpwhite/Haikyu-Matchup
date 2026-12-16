@@ -51,9 +51,12 @@ function teamDisplay(event) {
 
     let courtIndex = 0;
 
-    fetch(`http://127.0.0.1:8000/includes/getTEAMdata.php?team_id=${teamID}`)
+    fetch(`/includes/getTEAMdata.php?team_id=${teamID}`)
     .then(response => response.json())
     .then(data => {
+        if (!Array.isArray(data) || data.length !== 7) {
+            throw new Error("Invalid team roster.");
+        }
         const teamStats = data[0];
 
         teamName.textContent = teamStats['team_name'];
@@ -84,6 +87,10 @@ function teamDisplay(event) {
                 submitButton.style.display = 'block';
             }
     })
+    .catch(error => {
+        console.error("Failed to retrieve team:", error);
+        alert("Something went wrong while loading this team.");
+    });
 }
 
 function simulateMatch(event) {
@@ -110,7 +117,7 @@ function simulateMatch(event) {
         setResults.firstElementChild.remove();
     }
 
-    fetch(`http://127.0.0.1:8000/matches/simulator/simulate.php`, {
+    fetch(`/matches/simulator/simulate.php`, {
         method: "POST",
         headers: {
             'Content-type': 'application/json'

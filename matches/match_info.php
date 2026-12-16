@@ -22,33 +22,33 @@ require_once __DIR__ . '/../includes/get_session.php';
             <div id="infoSection">
                 <div id="viewerSection">
                     <h2>MATCHUP</h2>
-                    <img src="../src/images/assets/teamviewer_example.png" alt="">
+                    <img src="../src/images/assets/matchsim_example.png" alt="">
                     <div id="viewerText">
                         <div></div>
-                        <p>In the team viewer pages (Preset, Custom and OR), you'll see three things: a half court, team info, and a team picker.</p>
-                        <p>HALF COURT:</p>
-                        <p>Displays the players in the team visually, click on the top left character to switch between the 6th player & the libero!</p>
-                        <p>TEAM INFO:</p>
-                        <p>The hard stats of the teams; You'll find player names, the league the team plays in, and much more!</p>
-                        <p>TEAM PICKER:</p>
-                        <p style="width:100%;">Choose the team you wish to learn more about in the bottom list!</p>
+                        <p>Match Simulator! The main attraction of this website, the component where I spent damn near most of the developing time on. 
+                            Here you'll find the team picker & the match outcome.</p>
+                        <p>TEAM PICKER</p>
+                        <p>In these two parallel boxes you'll pick two teams to match up against eachother, be warned you can't pick the same team twice!</p>
+                        <p style="width: 37%;">MATCH OUTCOME</p>
+                        <p>Here you'll find how the match went, after clicking on the "MatchUp" button it'll instantly simulate the match between the two teams, 
+                            after which you'll find which team work, the mvp of the match, and other statistics!</p>
+                        <p style="background-color: unset;"></p>
+                        <p></p>
                     </div>
                 </div>
                 <div id="builderSection">
                     <h2>MATCH HISTORY</h2>
-                    <img src="../src/images/assets/teambuilder_example.png" alt="">
+                    <img src="../src/images/assets/matchhistory_example.png" alt="">
                     <div id="builderText">
                         <div></div>
-                        <p>In the team builder page you'll see two main components: A picker, but for characters this time, and the half court again;
-                            representing the players you wish to make the team of.
-                            
-                        </p>
-                        <p style="width:50%;">TEAM PLAYERS (COURT)</p>
-                        <p>Click a player in the picker, and their picture will end up in one of the icons on the court! The separated icon represents the libero.</p>
-                        <p style="width:40%;">CHARACTER PICKER</p>
-                        <p>A list displaying all the chooseable characters, mix and match as you please! However there are two rules;</p>
-                        <p>1. You may only choose preset characters, or characters you made yourself.</p>
-                        <p>2. A team may contain only one libero! Choose wisely.</p>
+                        <p>This page represents matches that've been played, whether by you or other users. 
+                            If you're feeling a bit nostalgic you can view them on the match history page.</p>
+                        <p style="width:36%;">MATCH COLUMNS</p>
+                        <p>Quite straight forward, these denote what kind of information the statistics/rows under them are displaying.</p>
+                        <p style="width:30%;">MATCH STATS</p>
+                        <p>The details of each match; Winners, losers, MVPs, all of that. Take notice that the matches are displayed in descending recency.</p>
+                        <p></p>
+                        <p></p>
                     </div>
                 </div>
             </div>

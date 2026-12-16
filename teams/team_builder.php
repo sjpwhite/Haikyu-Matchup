@@ -235,22 +235,22 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <input type="color" id="teamColor" name="teamColor" form="teamForm" required>
                 </div>
                 <div id="mainCourt">
-                    <div id="spot0" data-checked=false class="playerSector">
+                    <div id="spot0" data-checked=false data-position="" class="playerSector">
                         <img class="playerIcon" src="" alt="">
                     </div>
-                    <div id="spot1" data-checked=false class="playerSector">
+                    <div id="spot1" data-checked=false data-position="" class="playerSector">
                         <img class="playerIcon" src="" alt="">
                     </div>
-                    <div id="spot2" data-checked=false class="playerSector">
+                    <div id="spot2" data-checked=false data-position="" class="playerSector">
                         <img class="playerIcon" src="" alt="">
                     </div>
-                    <div id="spot3" data-checked=false class="playerSector">
+                    <div id="spot3" data-checked=false data-position="" class="playerSector">
                         <img class="playerIcon" src="" alt="">
                     </div>
-                    <div id="spot4" data-checked=false class="playerSector">
+                    <div id="spot4" data-checked=false data-position="" class="playerSector">
                         <img class="playerIcon" src="" alt="">
                     </div>
-                    <div id="spot5" data-checked=false class="playerSector">
+                    <div id="spot5" data-checked=false data-position="" class="playerSector">
                         <img class="playerIcon" src="" alt="">
                     </div>
                 </div>
@@ -295,6 +295,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
                         LEFT JOIN teams
                         ON team_characters.team_id = teams.team_id
                         WHERE characters.user_id IN (2, :id)
+                        GROUP BY characters.char_id, characters.image
                         ORDER BY characters.char_id");
 
                     $stmt->bindValue(":id", $_SESSION['user_id']);

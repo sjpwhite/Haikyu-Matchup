@@ -28,9 +28,13 @@ const playerStats = [
 
 export async function selectTeam(event) {
     const teamID = event.currentTarget.id
-    fetch(`http://127.0.0.1:8000/includes/getTEAMdata.php?team_id=${teamID}`)
+    fetch(`/includes/getTEAMdata.php?team_id=${teamID}`)
     .then(response => response.json())
     .then(data => {
+
+        if (!Array.isArray(data) || data.length !== 7) {
+            throw new Error("Invalid team roster.");
+        }
         const teamStats = data[0];
 
         teamOutline.style.border = "25px solid " + teamStats['color'];
@@ -68,7 +72,12 @@ export async function selectTeam(event) {
             });
             
             if(data[i]['position'] === 'Libero') {
-                playerScore -= 4;
+                playerScore -= (
+                    data[i]['power'] +
+                    data[i]['block'] +
+                    data[i]['jump'] +
+                    data[i]['serve']
+                );
                 playerScore /= 6;
                 playerAverages.push(playerScore);
             } else {
@@ -121,6 +130,10 @@ export async function selectTeam(event) {
 
         teamAuthor.innerHTML = "©" + teamStats['username'];
     })
+    .catch(error => {
+        console.error("Failed to retrieve team:", error);
+        alert("Something went wrong while loading this team.");
+    });
 }
 
 let liberoHidden = true;
@@ -140,7 +153,7 @@ export function courtSwitch() {
     }
 };
 
-export function nameSwitch() {
+export function nameSwitch(event) {
     const liberoName = document.getElementById('liberoName');
     const lib1 = liberoName.children[0];
     const lib2 = liberoName.children[1];

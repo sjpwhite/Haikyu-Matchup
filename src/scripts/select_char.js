@@ -30,7 +30,7 @@ const charAuthor = charInfos['chardAuthor'];
 
 export async function selectChar(event) {
     const charID = event.currentTarget.id
-    fetch(`http://127.0.0.1:8000/includes/getCHARdata.php?char_id=${charID}`)
+    fetch(`/includes/getCHARdata.php?char_id=${charID}`)
     .then(response => response.json())
     .then(data => {
         console.log(data);

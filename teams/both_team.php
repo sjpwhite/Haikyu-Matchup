@@ -1,5 +1,11 @@
 <?php
 require_once __DIR__ . '/../includes/get_session.php';
+
+if(!isset($_SESSION['user_id'])) {
+    header('Location: /register_or_login.php');
+    exit;
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -164,9 +170,11 @@ require_once __DIR__ . '/../includes/get_session.php';
                                     color,
                                     logo
                                     FROM teams
-                                    WHERE user_id != 2
+                                    WHERE user_id = :user_id
                                     ORDER BY team_id;"
                                 );
+
+                                $customTeamStatement->bindValue(":user_id", $_SESSION['user_id']);
 
                                 $customTeamStatement->execute();
 

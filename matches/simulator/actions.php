@@ -316,7 +316,7 @@ function set($player, $receive) {
 function serve($player) {
     $oppTeam = ($player['team'] === 1) ? 2 : 1;
 
-    $serveFail = ($player['technique'] * $player['serve']) / $player['power'];
+    $serveFail = max((($player['technique'] * $player['serve']) / max(1, $player['power'])), 3);
 
     if ($player['power'] - $player['technique'] >= 5) {
         $serveFail /= rand($player['power'] - $player['technique'], 100);
@@ -325,7 +325,8 @@ function serve($player) {
     }
 
     $serveFail *= staminaChanceMultiplier($player);
-    if ($serveFail >= 0.8 && rand(1, 100) > 2) {
+
+    if (rand(1, 100) <= ($serveFail >= 0.8 ? 98 : 3)) {
         $serveValue =
             $player['serve'] * 0.6 +
             $player['power'] * 0.2 +

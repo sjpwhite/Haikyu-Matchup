@@ -1,8 +1,11 @@
-<?php ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL); 
+<?php 
 
 require_once __DIR__ . '/../includes/get_session.php';
+
+if(!isset($_SESSION['user_id'])) {
+    header('Location: /register_or_login.php');
+    exit;
+}
 
 ?>
 <!DOCTYPE html>
@@ -30,16 +33,20 @@ require_once __DIR__ . '/../includes/get_session.php';
                     require_once __DIR__ . '/../includes/db.php';
 
                     $stmt = $pdo->prepare(
-                        "SELECT image,
+                        "SELECT characters.image,
                         characters.char_id,
-                        team_characters.team_id,
-                        teams.color
+                        CASE
+                            WHEN COUNT(team_characters.team_id) = 0 THEN '#555555'
+                            WHEN COUNT(team_characters.team_id) > 1 THEN '#BCBCBE'
+                            ELSE MIN(teams.color)
+                        END AS color
                         FROM characters 
-                        JOIN team_characters
-                        ON characters.char_id = team_characters.char_id
-                        JOIN teams
-                        ON team_characters.team_id = teams.team_id
+                        LEFT JOIN team_characters
+                            ON characters.char_id = team_characters.char_id
+                        LEFT JOIN teams
+                            ON team_characters.team_id = teams.team_id
                         WHERE characters.user_id = 2
+                        GROUP BY characters.char_id
                         ORDER BY characters.char_id");
                     $stmt->execute();
 

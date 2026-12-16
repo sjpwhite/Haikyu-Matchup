@@ -1,6 +1,6 @@
 export function switchPage(event) {
     if (event.currentTarget.id === 'goHome') {
-        window.location.href = 'http://127.0.0.1:8000';
+        window.location.href = '/';
     } else {
         window.location.assign(event.currentTarget.dataset.url);
     }

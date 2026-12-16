@@ -1,10 +1,11 @@
-<?php ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL); 
-
+<?php 
 
 require_once __DIR__ . '/../includes/get_session.php';
 
+if(!isset($_SESSION['user_id'])) {
+    header('Location: /register_or_login.php');
+    exit;
+}
 
 ?>
 
@@ -33,19 +34,26 @@ require_once __DIR__ . '/../includes/get_session.php';
                     require_once __DIR__ . '/../includes/db.php';
 
                     $stmt = $pdo->prepare(
-                        "SELECT image,
+                        "SELECT characters.image,
                         characters.char_id,
-                        team_characters.team_id,
-                        teams.color,
-                        characters.user_id
+                        characters.user_id,
+                        CASE
+                            WHEN COUNT(team_characters.team_id) = 0 THEN '#555555'
+                            WHEN COUNT(team_characters.team_id) > 1 THEN '#BCBCBE'
+                            ELSE MIN(teams.color)
+                        END AS color
                         FROM characters 
                         LEFT JOIN team_characters
-                        ON characters.char_id = team_characters.char_id
+                            ON characters.char_id = team_characters.char_id
                         LEFT JOIN teams
-                        ON team_characters.team_id = teams.team_id
-                        LEFT JOIN users
-                        ON characters.user_id = users.user_id
+                            ON team_characters.team_id = teams.team_id
+                        WHERE characters.user_id = 2
+                        OR characters.user_id = :id
+                        GROUP BY characters.char_id
                         ORDER BY characters.char_id");
+
+                    $stmt->bindValue(":id", $_SESSION['user_id']);
+                    
                     $stmt->execute();
 
                     $chars = $stmt->fetchAll(PDO::FETCH_ASSOC);

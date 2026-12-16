@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/get_session.php';
 
 $charID = $_GET['char_id'];
 
