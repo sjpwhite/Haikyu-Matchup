@@ -14,7 +14,7 @@ if(!isset($_SESSION['user_id'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../src/styles/components.css">
     <link rel="stylesheet" href="../src/styles/teamlists.css">
-    <title>Preset Teams</title>
+    <title>Custom Teams</title>
 </head>
 <body>
     <nav>
@@ -24,7 +24,7 @@ if(!isset($_SESSION['user_id'])) {
     <main>
         <?php include '../includes/side-bars.php'; ?>
         <section id="mainContent">
-            <h2 id="pageTitle">Preset Teams</h2>
+            <h2 id="pageTitle">Custom Teams</h2>
             <div id="teamOverview">
                 <div id="teamViewer">
                     <div id="teamCourt">

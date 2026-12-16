@@ -149,8 +149,8 @@
 
 #matchSubmit {
     grid-area: 1 / 1 / 2 / 3;
-    width: 7%;
-    height: 8%;
+    width: 10%;
+    height: 13%;
     align-self: end;
     justify-self: center;
     position: absolute;
@@ -161,6 +161,7 @@
     -webkit-text-stroke: 2px black;
     font-family: 'Dimitri', sans-serif;
     font-size: 38px;
+    display: none;
     justify-items: center;
     cursor: pointer;
 }

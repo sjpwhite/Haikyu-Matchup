@@ -156,10 +156,13 @@ label[for="teamLogo"] {
     justify-self: center;
     width: 60%;
     height: 60%;
+    min-height: 0;
+    min-width: 0;
     object-fit: cover;
     border-radius: 50%;
     border: 5px solid white;
     outline: 3px solid black;
+    cursor: pointer;
 }
 
 #liberoIcon {
