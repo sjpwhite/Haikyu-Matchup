@@ -57,13 +57,18 @@
 }
 
 #imagePreview {
-    width: 80%;
-    height: 80%;
+    width: 300px;
+    height: 300px;
     align-self: center;
     justify-self: center;
         border: 10px rgb(186, 186, 186) solid;
     border-radius: 25px;
     cursor: pointer;
+    object-fit: cover;
+}
+
+#hiddenImage {
+    grid-area: 4 / 2 / 5 / 3;
 }
 
 #charName {

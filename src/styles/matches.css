@@ -1,0 +1,14 @@
+@font-face {
+    font-family: "Dimitri";
+    src: url("../fonts/DIMITRI_.TTF") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+#pageTitle {
+    margin-top: 150px;
+    margin-bottom: 100px;
+    font-family: 'Dimitri', sans-serif;
+    font-size: 120px;
+    -webkit-text-stroke: 3px orange;
+}

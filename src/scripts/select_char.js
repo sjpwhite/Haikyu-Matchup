@@ -33,7 +33,7 @@ export async function selectChar(event) {
     fetch(`http://127.0.0.1:8000/includes/getCHARdata.php?char_id=${charID}`)
     .then(response => response.json())
     .then(data => {
-        console.log(charInfos);
+        console.log(data);
         
         charName.innerHTML = data['name'];
         charFlag.src = '../src/images/nations/' + data['nationality'].toLowerCase().replace(/\s/g, "") + '.png';
@@ -43,7 +43,7 @@ export async function selectChar(event) {
         charHeight.innerHTML = data['height'] + 'cm';
 
         charImage.src = "../src/images/char_images/"
-        charImage.src += (data['author_id'] === 2) ? 
+        charImage.src += (data['user_id'] === 2) ? 
             "preset/" :
             "custom/";
         charImage.src += data['image'];
@@ -73,7 +73,7 @@ export async function selectChar(event) {
             };
         });
 
-        charAuthor.innerHTML = data['author'];
+        charAuthor.innerHTML = data['username'];
 
     })
 }

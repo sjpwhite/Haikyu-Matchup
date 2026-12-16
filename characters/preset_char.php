@@ -39,7 +39,7 @@ require_once __DIR__ . '/../includes/get_session.php';
                         ON characters.char_id = team_characters.char_id
                         JOIN teams
                         ON team_characters.team_id = teams.team_id
-                        WHERE characters.author_id = 2
+                        WHERE characters.user_id = 2
                         ORDER BY characters.char_id");
                     $stmt->execute();
 

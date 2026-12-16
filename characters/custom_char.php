@@ -35,12 +35,14 @@ require_once __DIR__ . '/../includes/get_session.php';
                         team_characters.team_id,
                         teams.color
                         FROM characters 
-                        JOIN team_characters
+                        LEFT JOIN team_characters
                         ON characters.char_id = team_characters.char_id
-                        JOIN teams
+                        LEFT JOIN teams
                         ON team_characters.team_id = teams.team_id
-                        WHERE characters.author_id != 2
+                        WHERE characters.user_id = :user_id
                         ORDER BY characters.char_id");
+
+                    $stmt->bindValue(":user_id", $_SESSION['user_id']);
                     $stmt->execute();
 
                     $chars = $stmt->fetchAll(PDO::FETCH_ASSOC);

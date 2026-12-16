@@ -37,12 +37,14 @@ require_once __DIR__ . '/../includes/get_session.php';
                         characters.char_id,
                         team_characters.team_id,
                         teams.color,
-                        characters.author_id
+                        characters.user_id
                         FROM characters 
-                        JOIN team_characters
+                        LEFT JOIN team_characters
                         ON characters.char_id = team_characters.char_id
-                        JOIN teams
+                        LEFT JOIN teams
                         ON team_characters.team_id = teams.team_id
+                        LEFT JOIN users
+                        ON characters.user_id = users.user_id
                         ORDER BY characters.char_id");
                     $stmt->execute();
 
@@ -50,7 +52,7 @@ require_once __DIR__ . '/../includes/get_session.php';
 
                     foreach($chars as $char) { ?>
                         <div class="charIcon" id="<?php echo $char['char_id']; ?>" style="border: 5px solid <?php echo $char['color']; ?>">
-                            <img src="../src/images/char_images/<?php if($char['author_id'] === 2) {
+                            <img src="../src/images/char_images/<?php if($char['user_id'] === 2) {
                                 echo 'preset/' . $char['image'];
                             } else {
                                 echo 'custom/' . $char['image'];

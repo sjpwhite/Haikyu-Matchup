@@ -61,4 +61,4 @@ charImage.addEventListener('change', function() {
 
 
 leftArrow.addEventListener('click', switchButtons);
-rightArrow.addEventListener('click', switchButtons);
+rightArrow.addEventListener('click', switchButtons)

@@ -37,7 +37,7 @@ require_once __DIR__ . '/../includes/get_session.php';
                             <h2>KOGANE</h2>
                         </div>
                         <div id="logoAndRating">
-                            <img src="../src/images/team_images/custom/kogane.png" alt="team logo">
+                            <img src="../src/images/team_images/preset/karasuno.png" alt="team logo">
                             <p>99</p>
                         </div>
                         <div id="teamLocation">
@@ -101,7 +101,7 @@ require_once __DIR__ . '/../includes/get_session.php';
                                 $presetLeagueStatement = $pdo->prepare(
                                     "SELECT league
                                     FROM teams 
-                                    WHERE author_id = 2
+                                    WHERE user_id = 2
                                     GROUP BY league;");
 
                                 $presetLeagueStatement->execute();
@@ -116,7 +116,7 @@ require_once __DIR__ . '/../includes/get_session.php';
                                     color,
                                     logo
                                     FROM teams
-                                    WHERE author_id = 2
+                                    WHERE user_id = 2
                                     ORDER BY team_id;"
                                 );
 
@@ -146,7 +146,7 @@ require_once __DIR__ . '/../includes/get_session.php';
             </div>
         </section>
     </main>
-    <?php // include '../includes/footer.php'; ?>
+    <?php include '../includes/footer.php'; ?>
 
     <script type="module">
     import { switchPage } from '../src/scripts/redirectScript.js';

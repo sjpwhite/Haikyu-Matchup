@@ -19,32 +19,42 @@ require_once __DIR__ . '/../includes/get_session.php';
         <?php include_once '../includes/side-bars.php'; ?>
         <section id="mainContent">
             <h1 id="pageTitle">TEAM INFO</h1>
-            <section id="infoSection">
+            <div id="infoSection">
                 <div id="viewerSection">
-                    <h1>TEAM VIEWER</h1>
-                    <figure>
-                        <img src="../src/images/assets/preset-team-viewer.jpg" alt="Preset Teams with the court on the left, the Karasuno roster card on the right, and the team picker below" style="display: block; width: 100%; height: auto;">
-                        <figcaption style="padding: 12px;">
-                            Click a team logo in the Team Picker to change the team you’re viewing.
-                            The card on the right shows the team’s rating, location, league, and roster.
-                            The court on the left shows where the players line up.
-                        </figcaption>
-                    </figure>
+                    <h2>TEAMS</h2>
+                    <img src="../src/images/assets/teamviewer_example.png" alt="">
+                    <div id="viewerText">
+                        <div></div>
+                        <p>In the team viewer pages (Preset, Custom and OR), you'll see three things: a half court, team info, and a team picker.</p>
+                        <p>HALF COURT:</p>
+                        <p>Displays the players in the team visually, click on the top left character to switch between the 6th player & the libero!</p>
+                        <p>TEAM INFO:</p>
+                        <p>The hard stats of the teams; You'll find player names, the league the team plays in, and much more!</p>
+                        <p>TEAM PICKER:</p>
+                        <p style="width:100%;">Choose the team you wish to learn more about in the bottom list!</p>
+                    </div>
                 </div>
                 <div id="builderSection">
-                    <h1>TEAM BUILDER</h1>
-                    <figure>
-                        <img src="../src/images/assets/team-builder-view.jpg" alt="Team Builder with six court spots, a separate libero spot below on the left, and the character picker underneath" style="display: block; width: 100%; height: auto;">
-                        <figcaption style="padding: 12px; color: whitesmoke;">
-                            Sign in to open Team Builder, then choose players from the portraits below the court.
-                            The main court has six spots, and the separate spot below it is for the libero.
-                        </figcaption>
-                    </figure>
+                    <h2>TEAM BUILDER</h2>
+                    <img src="../src/images/assets/teambuilder_example.png" alt="">
+                    <div id="builderText">
+                        <div></div>
+                        <p>In the team builder page you'll see two main components: A picker, but for characters this time, and the half court again;
+                            representing the players you wish to make the team of.
+                            
+                        </p>
+                        <p style="width:50%;">TEAM PLAYERS (COURT)</p>
+                        <p>Click a player in the picker, and their picture will end up in one of the icons on the court! The separated icon represents the libero.</p>
+                        <p style="width:40%;">CHARACTER PICKER</p>
+                        <p>A list displaying all the chooseable characters, mix and match as you please! However there are two rules;</p>
+                        <p>1. You may only choose preset characters, or characters you made yourself.</p>
+                        <p>2. A team may contain only one libero! Choose wisely.</p>
+                    </div>
                 </div>
-            </section>
+            </div>
         </section>
     </main>
-    <?php // include_once '../includes/footer.php'; ?>
+    <?php include_once '../includes/footer.php'; ?>
 </body>
 
 <script type="module" src="../src/scripts/redirectScript.js"></script>

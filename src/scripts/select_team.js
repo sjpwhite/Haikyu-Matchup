@@ -39,7 +39,7 @@ export async function selectTeam(event) {
         teamBanner.children[0].innerHTML = teamStats['team_name'];
         
         teamLogo.src = '../src/images/team_images/';
-        teamLogo.src += (teamStats['author_id'] === 2) ?
+        teamLogo.src += (teamStats['team_user_id'] === 2) ?
             'preset/' :
             'custom/';
         teamLogo.src += teamStats['logo'];
@@ -57,7 +57,7 @@ export async function selectTeam(event) {
         let captainIndex = 1;
 
         courtPlayers[6].children[0].src = '../src/images/char_images/';
-        courtPlayers[6].children[0].src += (teamStats['author_id'] === 2) ?
+        courtPlayers[6].children[0].src += (teamStats['char_user_id'] === 2) ?
             'preset/' :
             'custom/';
 
@@ -85,7 +85,7 @@ export async function selectTeam(event) {
             teamPlayers[i].style.backgroundColor = teamStats['color'];
 
             playerIcon.src = '../src/images/char_images/';
-            playerIcon.src += (teamStats['author_id'] === 2) ?
+            playerIcon.src += (data[i]['char_user_id'] === 2) ?
                 'preset/' :
                 'custom/';
 
@@ -115,11 +115,11 @@ export async function selectTeam(event) {
 
         teamRating.innerHTML = teamScore.toFixed(1).toString();
 
-        teamLocation.innerHTML = teamStats['nation'] + ', ' + teamStats['location'];
+        teamLocation.innerHTML = teamStats['nation'];
 
         teamLeague.innerHTML = teamStats['league'];
 
-        teamAuthor.innerHTML = "©" + teamStats['author_id'];
+        teamAuthor.innerHTML = "©" + teamStats['username'];
     })
 }
 

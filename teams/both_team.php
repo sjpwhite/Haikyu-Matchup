@@ -101,7 +101,7 @@ require_once __DIR__ . '/../includes/get_session.php';
                                 $presetLeagueStatement = $pdo->prepare(
                                     "SELECT league
                                     FROM teams 
-                                    WHERE author_id = 2
+                                    WHERE user_id = 2
                                     GROUP BY league;");
 
                                 $presetLeagueStatement->execute();
@@ -116,7 +116,7 @@ require_once __DIR__ . '/../includes/get_session.php';
                                     color,
                                     logo
                                     FROM teams
-                                    WHERE author_id = 2
+                                    WHERE user_id = 2
                                     ORDER BY team_id;"
                                 );
 
@@ -133,7 +133,7 @@ require_once __DIR__ . '/../includes/get_session.php';
                                                     <div class="teamContainer"id="<?php echo $presetTeam['team_id'];?>">
 
                                                         <img class='teamIcon' style="border: 5px solid <?php echo $presetTeam['color'];?>;"
-                                                        src="../src/images/team_images/preset/<?php echo str_replace(' ', '', strtolower($presetTeam['team_name']));?>.png"
+                                                        src="../src/images/team_images/preset/<?php echo str_replace(' ', '', strtolower($presetTeam['logo']));?>"
                                                          alt="team Icon">
                                                     </div><?php } }?>
                                         </div>
@@ -149,7 +149,7 @@ require_once __DIR__ . '/../includes/get_session.php';
                                 $customLeagueStatement = $pdo->prepare(
                                     "SELECT league
                                     FROM teams 
-                                    WHERE author_id != 2
+                                    WHERE user_id != 2
                                     GROUP BY league;");
 
                                 $customLeagueStatement->execute();
@@ -164,7 +164,7 @@ require_once __DIR__ . '/../includes/get_session.php';
                                     color,
                                     logo
                                     FROM teams
-                                    WHERE author_id != 2
+                                    WHERE user_id != 2
                                     ORDER BY team_id;"
                                 );
 
@@ -181,7 +181,7 @@ require_once __DIR__ . '/../includes/get_session.php';
                                                     <div class="teamContainer"id="<?php echo $customTeam['team_id'];?>">
 
                                                         <img class='teamIcon' style="border: 5px solid <?php echo $customTeam['color'];?>;"
-                                                        src="../src/images/team_images/custom/<?php echo str_replace(' ', '', strtolower($customTeam['team_name']));?>.png"
+                                                        src="../src/images/team_images/custom/<?php echo str_replace(' ', '', strtolower($customTeam['logo']));?>"
                                                          alt="team Icon">
                                                     </div><?php } }?>
                                         </div>
@@ -194,7 +194,7 @@ require_once __DIR__ . '/../includes/get_session.php';
             </div>
         </section>
     </main>
-    <?php // include '../includes/footer.php'; ?>
+    <?php include '../includes/footer.php'; ?>
 
     <script type="module">
     import { switchPage } from '../src/scripts/redirectScript.js';
